@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lucky Hardware — Sane Chowk, Chikhali, Pune</title>
+
+  <!-- Editorial Serif + Clean Geometric Sans Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            alabaster: '#F7F6F2',
+            linen: '#F2F0EB',
+            obsidian: { DEFAULT: '#1C1C1E', soft: '#2C2C2E' },
+            brass: { DEFAULT: '#9E7B4F', light: '#C2A374', wash: '#F6F1E9' },
+            sage: '#4A6B5D',
+            hairline: '#E2DDD4',
+            cardborder: '#D8D3C9',
+            innerline: '#E8E4DC'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F7F6F2;
+      color: #1C1C1E;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Strict 5-column grid (5x5 layout) across mobile and desktop */
+    .store-five-col {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.3125rem;
+    }
+    @media (min-width: 640px) {
+      .store-five-col {
+        gap: 0.625rem;
+      }
+    }
+
+    /* Boutique Bordered Studio Card — Identical Uniform Height */
+    .studio-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid #D8D3C9;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(28, 28, 30, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .studio-card {
+        border-radius: 10px;
+      }
+    }
+    .studio-card:hover {
+      border-color: #9E7B4F;
+      box-shadow: 0 6px 20px rgba(28, 28, 30, 0.07);
+    }
+    .studio-card:active {
+      border-color: #9E7B4F;
+      transform: scale(0.985);
+    }
+
+    .card-media-box {
+      background: #F2F0EB;
+      border-bottom: 1px solid #E8E4DC;
+      aspect-ratio: 1 / 1;
+    }
+
+    .card-title-clamp {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.5em;
+      line-height: 1.25;
+    }
+
+    .card-unit-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-price-rule {
+      border-top: 1px dashed #E2DDD4;
+    }
+
+    @keyframes subtleFade {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-modal { animation: subtleFade 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes sheetSlide {
+      0% { transform: translateY(100%); }
+      100% { transform: translateY(0); }
+    }
+    .anim-sheet { animation: sheetSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-alabaster text-obsidian">
+
+  <!-- SUBTLE TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden bg-obsidian text-white text-[11px] font-medium tracking-wide px-5 py-2.5 rounded-full shadow-xl whitespace-nowrap">
+  </div>
+
+  <!-- 1. STICKY TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-alabaster/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-3xl mx-auto px-4 pt-3.5 pb-3">
+      <div class="flex items-center justify-between gap-2.5">
+        <!-- Store Wordmark & Location -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-obsidian flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-brass-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z"/>
+              <path d="M12 8V16M8.5 10L15.5 14"/>
+            </svg>
+          </div>
+          <div class="min-w-0 leading-none">
+            <h1 class="font-serif text-[19px] sm:text-[21px] font-semibold text-obsidian tracking-[-0.01em] truncate">Lucky Hardware</h1>
+            <p class="text-[10.5px] font-medium text-neutral-500 tracking-[0.05em] uppercase mt-1 truncate">Sane Chowk · Chikhali, Pune</p>
+          </div>
+        </div>
+
+        <!-- Call Quick-Action + Live Bag Button -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="tel:+918180034746"
+            aria-label="Call Lucky Hardware"
+            class="inline-flex items-center gap-1.5 bg-white hover:bg-linen border border-hairline text-obsidian px-3 py-2 rounded-full text-xs font-medium active:scale-95 transition shadow-[0_1px_4px_rgba(0,0,0,0.03)]"
+          >
+            <svg class="w-3.5 h-3.5 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span class="hidden sm:inline">Call</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="openCart()"
+            aria-label="Open shopping bag"
+            class="relative flex items-center gap-2 bg-white hover:bg-linen border border-hairline text-obsidian pl-3.5 pr-3 py-2 rounded-full text-xs font-medium active:scale-95 transition shadow-[0_1px_4px_rgba(0,0,0,0.03)]"
+          >
+            <svg class="w-4 h-4 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span>Bag</span>
+            <span id="cart-badge" class="hidden bg-obsidian text-white text-[10px] font-semibold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Search Bar right below title with clear × button -->
+      <div class="mt-3">
+        <div class="relative">
+          <svg class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search screws, pipes, valves, switches, brushes, locks..."
+            oninput="handleSearchInput()"
+            autocomplete="off"
+            class="w-full bg-white border border-hairline rounded-full pl-10 pr-10 py-2.5 text-xs text-obsidian placeholder:text-neutral-400 focus:outline-none focus:border-brass focus:ring-2 focus:ring-brass/10 transition"
+          />
+          <button
+            id="search-clear-btn"
+            type="button"
+            onclick="clearSearch()"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-linen hover:bg-obsidian hover:text-white text-neutral-600 flex items-center justify-center text-sm font-medium transition"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN STOREFRONT CONTENT -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 pb-10">
+
+    <!-- 2. HERO BANNER & HIGHLIGHTS STRIP (Hidden when searching) -->
+    <section id="hero-section" class="bg-linen border border-hairline rounded-[18px] px-5 py-5 sm:px-7 sm:py-6 mb-5 relative overflow-hidden">
+      <div class="max-w-md relative z-10">
+        <div class="inline-flex items-center gap-2 bg-white/95 border border-hairline rounded-full px-3 py-1 text-[10.5px] font-medium text-sage tracking-[0.04em] uppercase mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+          Open Now · Home Delivery
+        </div>
+
+        <h2 class="font-serif text-[25px] sm:text-[30px] font-medium text-obsidian leading-[1.18] tracking-[-0.015em]">
+          Precision Hardware,<br/><span class="italic text-brass">Straight to Your Doorstep.</span>
+        </h2>
+
+        <p class="text-[12.5px] text-neutral-600 leading-relaxed mt-2 max-w-[350px]">
+          Trusted fasteners, plumbing fittings, electricals, paints &amp; locks from Sane Chowk, Chikhali.
+        </p>
+      </div>
+
+      <!-- Subtle Minimalist Architectural Arc Decoration -->
+      <svg class="hidden sm:block absolute -right-6 -bottom-6 w-40 h-40 text-brass/15 pointer-events-none" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="90" cy="90" r="34"/>
+        <circle cx="90" cy="90" r="54"/>
+        <circle cx="90" cy="90" r="74"/>
+      </svg>
+
+      <!-- Highlights Strip -->
+      <div class="mt-4 pt-3.5 border-t border-hairline flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] font-medium text-neutral-600">
+        <span>Home Delivery</span>
+        <span class="text-brass-light">·</span>
+        <span>Genuine Brands</span>
+        <span class="text-brass-light">·</span>
+        <span>Cash or UPI on Delivery</span>
+      </div>
+    </section>
+
+    <!-- 3. HORIZONTAL CATEGORY FILTER CHIPS -->
+    <section class="mb-4">
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- 4. FEATURED ESSENTIALS HORIZONTAL QUICK-ADD RAIL (Hidden when searching) -->
+    <section id="featured-section" class="mb-6">
+      <div class="flex items-baseline justify-between mb-3 px-0.5">
+        <h3 class="font-serif text-[18px] font-medium text-obsidian tracking-[-0.01em]">Featured Essentials</h3>
+        <span class="text-[10.5px] uppercase tracking-[0.08em] text-neutral-400 font-medium">Quick Add</span>
+      </div>
+      <div id="featured-rail" class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Search Results Bar (Shown when searching) -->
+    <div id="search-results-bar" class="hidden flex items-center justify-between gap-2 bg-white border-[1.5px] border-brass/50 rounded-xl px-3.5 py-2.5 mb-3.5 shadow-sm">
+      <p id="search-results-text" class="text-xs font-medium text-obsidian truncate"></p>
+      <button type="button" onclick="clearSearch()" class="shrink-0 text-[11px] font-semibold text-brass hover:text-obsidian underline underline-offset-2 transition">
+        Clear Search
+      </button>
+    </div>
+
+    <!-- Catalog Meta Row (Scroll Anchor for Instant Search) -->
+    <div id="catalog-top-anchor" class="scroll-mt-36 flex items-center justify-between px-0.5 mb-3 text-[11px]">
+      <span class="text-neutral-500 font-medium tracking-wide">Home Delivery Catalog</span>
+      <span id="product-count" class="text-obsidian font-semibold tabular-nums">Loading...</span>
+    </div>
+
+    <!-- 5. STRICT 5-COLUMN UNIFORM PRODUCT GRID (5x5, 25 items) -->
+    <div id="product-grid" class="store-five-col">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Empty Search / Filter State with Call Fallback -->
+    <div id="empty-store" class="hidden text-center py-12 px-5 bg-white rounded-2xl border-[1.5px] border-cardborder mt-3">
+      <div class="w-12 h-12 rounded-full bg-linen border border-hairline flex items-center justify-center mx-auto mb-3 text-brass">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+      </div>
+      <p class="font-serif text-lg text-obsidian">No matching hardware items</p>
+      <p class="text-xs text-neutral-500 mt-1 max-w-xs mx-auto">We may still have it in stock at our shop! Call us directly to check availability.</p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        <a href="tel:+918180034746" class="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-obsidian hover:bg-brass rounded-full transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Lucky Hardware (+91 81800 34746)
+        </a>
+        <button type="button" onclick="resetFilters()" class="px-5 py-2.5 text-xs font-medium text-obsidian bg-white border border-hairline hover:bg-linen rounded-full transition">Reset Filters</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- STICKY BOTTOM BAG BAR -->
+  <div id="sticky-cart-bar" class="hidden fixed bottom-0 left-0 right-0 z-20 bg-obsidian/96 backdrop-blur-md text-white px-4 py-3 shadow-[0_-6px_24px_rgba(0,0,0,0.12)]">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-4">
+      <div>
+        <p class="text-[10.5px] text-neutral-400 font-medium tracking-wide uppercase"><span id="bar-item-count" class="tabular-nums text-white font-semibold">0</span> Item(s) · Home Delivery</p>
+        <p class="text-[17px] font-semibold tracking-tight tabular-nums leading-tight mt-0.5">₹<span id="bar-total">0</span></p>
+      </div>
+      <button type="button" onclick="openCart()" class="bg-white hover:bg-linen text-obsidian text-xs font-semibold px-5 py-2.5 rounded-full flex items-center gap-1.5 active:scale-95 transition">
+        View Bag
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 7. CLEAN CUSTOMER FOOTER WITH CUSTOMER CARE CARD (NO staff login / admin links) -->
+  <footer class="border-t border-hairline bg-white/75 mt-4 pb-24 sm:pb-10">
+    <div class="max-w-3xl mx-auto px-4 py-7 space-y-5">
+      <!-- Bordered Customer Care Card -->
+      <div class="bg-white border-[1.5px] border-cardborder rounded-xl p-5 text-center shadow-[0_2px_10px_rgba(28,28,30,0.03)]">
+        <p class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brass">Customer Care</p>
+        <p class="font-serif text-[20px] font-semibold text-obsidian mt-1 tabular-nums">+91 81800 34746</p>
+        <p class="text-[11px] text-neutral-500 mt-0.5">Need help finding an item or checking delivery? Reach out directly.</p>
+        <div class="mt-3.5 flex items-center justify-center gap-2.5">
+          <a href="tel:+918180034746" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-obsidian hover:bg-brass text-white text-xs font-semibold rounded-full transition active:scale-95">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Now
+          </a>
+          <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-linen hover:bg-obsidian hover:text-white text-obsidian border border-cardborder text-xs font-semibold rounded-full transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Store Address Row -->
+      <div class="text-center sm:text-left sm:flex items-end justify-between gap-6 pt-1">
+        <div>
+          <p class="font-serif text-lg font-medium text-obsidian">Lucky Hardware</p>
+          <p class="text-[11.5px] text-neutral-500 mt-0.5">Shop No. 4, Near Sane Chowk, Chikhali, Pune 411062</p>
+        </div>
+        <div class="mt-2 sm:mt-0 sm:text-right text-[11.5px] text-neutral-500">
+          <p>Open Daily · Home Delivery Available</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. SLIDE-UP BAG DRAWER & HOME DELIVERY CHECKOUT -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-40 bg-obsidian/45 backdrop-blur-[3px] flex items-end sm:items-center justify-center">
+    <div class="anim-sheet bg-white w-full sm:max-w-md max-h-[92vh] rounded-t-[20px] sm:rounded-[20px] flex flex-col overflow-hidden border-[1.5px] border-cardborder shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-innerline bg-alabaster/80">
+        <div>
+          <h2 class="font-serif text-[19px] font-medium text-obsidian leading-tight">Your Delivery Bag</h2>
+          <p class="text-[11px] text-sage font-medium mt-0.5">Home Delivery · Auto-Accepted</p>
+        </div>
+        <button type="button" onclick="closeCart()" aria-label="Close bag drawer" class="p-2 text-neutral-500 hover:text-obsidian bg-white border border-hairline rounded-full transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <div id="cart-items-list" class="divide-y divide-innerline"></div>
+
+        <!-- Home Delivery Form -->
+        <div id="checkout-form" class="pt-4 border-t border-innerline space-y-3">
+          <p class="text-[10.5px] font-semibold text-neutral-400 uppercase tracking-[0.1em]">Home Delivery Details</p>
+
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-600 mb-1">Customer Name *</label>
+            <input id="cust-name" type="text" placeholder="e.g. Rajesh Patil" class="w-full bg-alabaster/60 border border-hairline rounded-xl px-3.5 py-2.5 text-xs text-obsidian placeholder:text-neutral-400 focus:outline-none focus:border-brass focus:bg-white transition" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-600 mb-1">10-Digit Mobile Number *</label>
+            <input id="cust-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="8180034746" class="w-full bg-alabaster/60 border border-hairline rounded-xl px-3.5 py-2.5 text-xs text-obsidian placeholder:text-neutral-400 focus:outline-none focus:border-brass focus:bg-white transition tabular-nums" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-600 mb-1">Delivery Address *</label>
+            <textarea id="cust-address" rows="2" placeholder="Flat / House No., Building, Landmark near Sane Chowk, Chikhali" class="w-full bg-alabaster/60 border border-hairline rounded-xl px-3.5 py-2.5 text-xs text-obsidian placeholder:text-neutral-400 focus:outline-none focus:border-brass focus:bg-white transition resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-600 mb-1">Delivery Note (Optional)</label>
+            <input id="cust-note" type="text" placeholder="e.g. Call before arrival or leave at reception" class="w-full bg-alabaster/60 border border-hairline rounded-xl px-3.5 py-2.5 text-xs text-obsidian placeholder:text-neutral-400 focus:outline-none focus:border-brass focus:bg-white transition" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer Totals (No ₹499/₹30 fees) -->
+      <div id="cart-footer" class="px-5 py-4 border-t border-innerline bg-alabaster/85">
+        <div class="space-y-1.5 mb-3.5 text-xs">
+          <div class="flex items-center justify-between text-neutral-600">
+            <span>Subtotal</span>
+            <span class="font-medium tabular-nums">₹<span id="cart-subtotal">0</span></span>
+          </div>
+          <div class="flex items-center justify-between text-neutral-600">
+            <span>Home Delivery</span>
+            <span class="font-medium text-sage">Included</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-hairline text-obsidian">
+            <span class="font-semibold">Total <span class="text-[10.5px] font-normal text-neutral-500">· Cash / UPI on Delivery</span></span>
+            <span class="text-base font-bold tabular-nums">₹<span id="cart-grand-total">0</span></span>
+          </div>
+        </div>
+        <button id="place-order-btn" type="button" onclick="submitOrder()" class="w-full bg-obsidian hover:bg-brass text-white text-xs font-semibold tracking-wide py-3.5 rounded-full shadow-sm active:scale-[0.985] transition">
+          Place Home Delivery Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER ACCEPTED CONFIRMATION MODAL -->
+  <div id="order-success-modal" class="hidden fixed inset-0 z-50 bg-obsidian/50 backdrop-blur-[3px] flex items-center justify-center p-4">
+    <div class="anim-modal bg-white w-full max-w-sm rounded-[20px] border-[1.5px] border-cardborder shadow-2xl p-7 text-center">
+      <div class="w-14 h-14 rounded-full bg-brass-wash border border-brass/35 text-brass flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+
+      <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-sage mb-1">Status: Accepted</p>
+      <h3 class="font-serif text-[22px] font-medium text-obsidian leading-tight">Order Confirmed</h3>
+      <p class="text-xs text-neutral-500 mt-1.5">Lucky Hardware has accepted your <strong class="text-obsidian font-semibold">Home Delivery</strong> order.</p>
+
+      <div class="my-5 bg-alabaster border border-hairline rounded-2xl p-4 text-left space-y-2.5">
+        <div class="flex items-center justify-between border-b border-innerline pb-2.5">
+          <span class="text-[10.5px] uppercase tracking-[0.08em] text-neutral-500">Order ID</span>
+          <span id="success-order-id" class="text-sm font-bold text-brass tabular-nums">#LH-0000</span>
+        </div>
+        <div class="text-[11px] text-neutral-600 border-b border-innerline pb-2.5">
+          <span class="font-semibold text-obsidian">Delivering to</span>
+          <p id="success-order-address" class="mt-0.5 leading-relaxed"></p>
+        </div>
+        <div id="success-items-summary" class="text-[11.5px] text-neutral-700 space-y-1 max-h-24 overflow-y-auto"></div>
+        <div class="flex items-center justify-between border-t border-innerline pt-2.5">
+          <span class="text-xs font-semibold text-obsidian">Total (Home Delivery)</span>
+          <span class="text-sm font-bold text-obsidian tabular-nums">₹<span id="success-order-total">0</span></span>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <a id="success-whatsapp-link" href="#" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-brass text-white text-xs font-medium py-3 rounded-full transition">
+          <svg class="w-4 h-4 text-brass-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Send Summary on WhatsApp
+        </a>
+        <button type="button" onclick="closeSuccessModal()" class="w-full bg-white hover:bg-linen text-obsidian border border-hairline text-xs font-medium py-2.5 rounded-full transition">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- FIREBASE FIRESTORE + LOCALSTORAGE SHARED STOREFRONT LOGIC           -->
+  <!-- =================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Owner Contact Number (used dynamically for WhatsApp links)
+    const SHOP_PHONE_WA = '918180034746';
+
+    // Shared localStorage fallback keys synced with admin.html
+    const LOCAL_PRODUCTS_KEY = 'lucky_hardware_products';
+    const LOCAL_ORDERS_KEY = 'lucky_hardware_orders';
+
+    // ===================================================================
+    // PASTE YOUR FIREBASE CONFIG HERE (Replace null with your object)
+    // ===================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'lucky-hardware-chikhali';
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyC_l19a1XpToZ0sDPm_5p1aMsOjUXKDilM",
+  authDomain: "lucky-hardware-2de2f.firebaseapp.com",
+  projectId: "lucky-hardware-2de2f",
+  storageBucket: "lucky-hardware-2de2f.firebasestorage.app",
+  messagingSenderId: "91103970402",
+  appId: "1:91103970402:web:392781563286894a667d3b",
+  measurementId: "G-TEWQB52KX9"
+};
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let firestoreReady = false;
+    let lastSearchActive = false;
+
+    const CATEGORIES = ['All', 'Fasteners & Screws', 'Plumbing', 'Electrical', 'Paints & Tools', 'Hinges & Locks'];
+    let activeCategory = 'All';
+    let products = [];
+    let cart = {};
+
+    // 25 Pre-Seeded Hardware Products (Full 5×5 Grid — Zero Empty Slots)
+    const SEED_PRODUCTS = [
+      { id: 'seed-1', name: 'Brass Wood Screw 1.5"', category: 'Fasteners & Screws', unit: 'Box of 100 pcs', description: 'Corrosion-resistant solid brass wood screws', price: 145, stock: 38, inStock: true, featured: true, icon: 'screw' },
+      { id: 'seed-2', name: 'CPVC Ball Valve 1"', category: 'Plumbing', unit: '1 pc · Brass Core', description: 'Heavy-duty quarter-turn shutoff valve for plumbing lines', price: 185, stock: 45, inStock: true, featured: true, icon: 'valve' },
+      { id: 'seed-3', name: 'Modular Switch 16A', category: 'Electrical', unit: '1 pc · Matte White', description: 'Fire-retardant polycarbonate power switch', price: 95, stock: 64, inStock: true, featured: true, icon: 'switch' },
+      { id: 'seed-4', name: 'Paint Brush Set 3"', category: 'Paints & Tools', unit: '1 pc · Bristle', description: 'Smooth finish flat brush for wood & walls', price: 75, stock: 52, inStock: true, featured: true, icon: 'brush' },
+      { id: 'seed-5', name: 'Brass Padlock 50mm', category: 'Hinges & Locks', unit: '1 Lock · 3 Keys', description: 'Hardened steel shackle high-security padlock', price: 280, stock: 24, inStock: true, featured: true, icon: 'lock' },
+      { id: 'seed-6', name: 'HSS Drill Bit 6mm', category: 'Paints & Tools', unit: '1 pc · Precision Tip', description: 'High-speed steel twist bit for metal and wood', price: 65, stock: 40, inStock: true, featured: false, icon: 'drill' },
+      { id: 'seed-7', name: 'PVC Insulation Tape', category: 'Electrical', unit: '1 Roll · Heavy Duty', description: 'Self-extinguishing electrical wiring tape', price: 22, stock: 95, inStock: true, featured: false, icon: 'tape' },
+      { id: 'seed-8', name: 'UPVC Pipe 1 Inch', category: 'Plumbing', unit: '10 ft · Schedule 40', description: 'Rigid cold-water supply pipe', price: 210, stock: 28, inStock: true, featured: false, icon: 'pipe' },
+      { id: 'seed-9', name: 'SS Door Hinge 4"', category: 'Hinges & Locks', unit: '1 Pair · 304 Grade', description: 'Rust-proof stainless steel butt hinges', price: 115, stock: 46, inStock: true, featured: false, icon: 'hinge' },
+      { id: 'seed-10', name: 'LED Bulb 12W Cool', category: 'Electrical', unit: '1 pc · B22 Base', description: 'Energy-saving bright daylight LED bulb', price: 110, stock: 70, inStock: true, featured: false, icon: 'bulb' },
+      { id: 'seed-11', name: 'Claw Hammer 450g', category: 'Paints & Tools', unit: '1 pc · Steel Shaft', description: 'Forged steel carpentry hammer with grip', price: 245, stock: 18, inStock: true, featured: false, icon: 'hammer' },
+      { id: 'seed-12', name: 'Bib Cock Pillar Tap', category: 'Plumbing', unit: '1 pc · Chrome Finish', description: 'Durable bathroom & garden water tap', price: 260, stock: 22, inStock: true, featured: false, icon: 'faucet' },
+      { id: 'seed-13', name: 'Mortise Door Lock Set', category: 'Hinges & Locks', unit: '1 Set · Satin Brass', description: 'Premium main door lever handle lockset', price: 640, stock: 15, inStock: true, featured: false, icon: 'clamp' },
+      { id: 'seed-14', name: 'SS Drywall Screw 2"', category: 'Fasteners & Screws', unit: 'Box of 200 pcs', description: 'Fine-thread drywall & gypsum board screws', price: 130, stock: 80, inStock: true, featured: false, icon: 'screw' },
+      { id: 'seed-15', name: 'Hex Anchor Bolt M10', category: 'Fasteners & Screws', unit: 'Pack of 20 pcs', description: 'Heavy-duty concrete expansion anchor bolts', price: 160, stock: 50, inStock: true, featured: false, icon: 'bolt' },
+      { id: 'seed-16', name: 'Copper Wire 1.5mm', category: 'Electrical', unit: '90m Coil · FR PVC', description: 'Flame-retardant insulated copper house wire', price: 1150, stock: 12, inStock: true, featured: false, icon: 'wire' },
+      { id: 'seed-17', name: 'Exterior Primer 1L', category: 'Paints & Tools', unit: '1 Litre Tin', description: 'Weather-resistant matte exterior wall primer', price: 260, stock: 16, inStock: true, featured: false, icon: 'paint' },
+      { id: 'seed-18', name: 'Wall Plug 6mm', category: 'Fasteners & Screws', unit: 'Box of 100 pcs', description: 'High-grip nylon anchor plugs for masonry walls', price: 55, stock: 90, inStock: true, featured: false, icon: 'screw' },
+      { id: 'seed-19', name: 'PTFE Thread Tape', category: 'Plumbing', unit: '1 Roll · 12mm', description: 'Leak-proof Teflon seal tape for pipe joints', price: 18, stock: 120, inStock: true, featured: false, icon: 'tape' },
+      { id: 'seed-20', name: '3-Pin Socket 16A', category: 'Electrical', unit: '1 pc · Shuttered', description: 'Heavy-duty power socket for appliances', price: 135, stock: 42, inStock: true, featured: false, icon: 'switch' },
+      { id: 'seed-21', name: 'Tower Bolt 6"', category: 'Hinges & Locks', unit: '1 pc · Satin SS', description: 'Smooth sliding stainless steel door bolt', price: 95, stock: 36, inStock: true, featured: false, icon: 'clamp' },
+      { id: 'seed-22', name: 'Paint Roller 9"', category: 'Paints & Tools', unit: '1 pc · Microfiber', description: 'Splatter-free interior emulsion paint roller', price: 165, stock: 28, inStock: true, featured: false, icon: 'brush' },
+      { id: 'seed-23', name: 'PVC Elbow 90° 1"', category: 'Plumbing', unit: 'Pack of 5 pcs', description: 'Schedule 40 pressure-rated elbow fitting', price: 85, stock: 60, inStock: true, featured: false, icon: 'pipe' },
+      { id: 'seed-24', name: 'Coach Bolt M8', category: 'Fasteners & Screws', unit: 'Pack of 25 pcs', description: 'Galvanized carriage bolts with hex nuts', price: 120, stock: 44, inStock: true, featured: false, icon: 'bolt' },
+      { id: 'seed-25', name: 'Aldrop Handle 10"', category: 'Hinges & Locks', unit: '1 pc · Matte Brass', description: 'Solid brushed brass main door aldrop latch', price: 420, stock: 14, inStock: true, featured: false, icon: 'lock' }
+    ];
+
+    // Custom Inline SVG Hardware Artwork (Obsidian #1C1C1E & Brushed Brass #9E7B4F)
+    const ICON_PRESETS = {
+      screw: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <rect x="27" y="14" width="26" height="8" rx="2" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.6"/>
+        <line x1="40" y1="14" x2="40" y2="22" stroke="#1C1C1E" stroke-width="1.8"/>
+        <path d="M34 22 L46 22 L43 59 L40 67 L37 59 Z" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.6"/>
+        <path d="M33 30 L47 27 M34 38 L46 35 M34.5 46 L45.5 43 M35.5 54 L44.5 51" stroke="#9E7B4F" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`,
+      valve: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <rect x="24" y="15" width="32" height="6" rx="2" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.5"/>
+        <line x1="40" y1="21" x2="40" y2="33" stroke="#1C1C1E" stroke-width="2.2"/>
+        <polygon points="22,32 40,43 22,54" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="58,32 40,43 58,54" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="40" cy="43" r="5" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.5"/>
+        <rect x="14" y="39" width="8" height="8" rx="1.5" fill="#1C1C1E"/>
+        <rect x="58" y="39" width="8" height="8" rx="1.5" fill="#1C1C1E"/>
+      </svg>`,
+      switch: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <rect x="22" y="16" width="36" height="48" rx="4" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.7"/>
+        <rect x="31" y="25" width="18" height="30" rx="2.5" fill="#F4F2EC" stroke="#1C1C1E" stroke-width="1.5"/>
+        <path d="M31 40 L49 33 L49 52 L31 55 Z" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>`,
+      brush: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <path d="M23 20 H57 V34 H23 Z" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.6"/>
+        <line x1="31" y1="20" x2="31" y2="34" stroke="#1C1C1E" stroke-width="1.2"/>
+        <line x1="40" y1="20" x2="40" y2="34" stroke="#1C1C1E" stroke-width="1.2"/>
+        <line x1="49" y1="20" x2="49" y2="34" stroke="#1C1C1E" stroke-width="1.2"/>
+        <rect x="21" y="34" width="38" height="8" rx="1.5" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.5"/>
+        <path d="M33 42 H47 L44 65 H36 Z" fill="#1C1C1E"/>
+      </svg>`,
+      lock: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <path d="M28 36 V26 A12 12 0 0 1 52 26 V36" fill="none" stroke="#1C1C1E" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="20" y="34" width="40" height="31" rx="4" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.7"/>
+        <circle cx="40" cy="47" r="3.8" fill="#1C1C1E"/>
+        <rect x="38.5" y="47" width="3" height="9" rx="1" fill="#1C1C1E"/>
+      </svg>`,
+      drill: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <path d="M36 12 L44 12 L44 60 L40 69 L36 60 Z" fill="#1C1C1E"/>
+        <path d="M35 28 L45 23 M35 40 L45 35 M35 52 L45 47" stroke="#C2A374" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`,
+      tape: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <circle cx="40" cy="40" r="22" fill="#1C1C1E"/>
+        <circle cx="40" cy="40" r="10.5" fill="#F2F0EB" stroke="#9E7B4F" stroke-width="2.2"/>
+        <rect x="44" y="53" width="20" height="5.5" rx="1" fill="#1C1C1E" transform="rotate(-10 44 53)"/>
+      </svg>`,
+      pipe: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <rect x="15" y="30" width="50" height="20" rx="3" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.7"/>
+        <rect x="48" y="27" width="10" height="26" rx="2" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.5"/>
+        <ellipse cx="15" cy="40" rx="3.5" ry="10" fill="#E8E4DC" stroke="#1C1C1E" stroke-width="1.5"/>
+      </svg>`,
+      hinge: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <rect x="17" y="18" width="19" height="44" rx="2" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.6"/>
+        <rect x="44" y="18" width="19" height="44" rx="2" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.6"/>
+        <rect x="36.5" y="13" width="7" height="54" rx="3" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.5"/>
+        <circle cx="26.5" cy="29" r="2.5" fill="#1C1C1E"/><circle cx="26.5" cy="51" r="2.5" fill="#1C1C1E"/>
+        <circle cx="53.5" cy="29" r="2.5" fill="#1C1C1E"/><circle cx="53.5" cy="51" r="2.5" fill="#1C1C1E"/>
+      </svg>`,
+      bulb: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <path d="M40 15 A17 17 0 0 0 26 42 C29 46 31 49 31 53 H49 C49 49 51 46 54 42 A17 17 0 0 0 40 15 Z" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.7"/>
+        <rect x="32" y="53" width="16" height="8" rx="1.5" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.5"/>
+        <path d="M34 61 H46 L43 66 H37 Z" fill="#1C1C1E"/>
+      </svg>`,
+      hammer: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <rect x="36" y="31" width="8" height="35" rx="3" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.6"/>
+        <path d="M22 18 H54 V29 H22 C17 29 15 25 16 21 L22 18 Z" fill="#1C1C1E"/>
+      </svg>`,
+      faucet: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <path d="M22 56 V36 A14 14 0 0 1 50 26" fill="none" stroke="#1C1C1E" stroke-width="6" stroke-linecap="round"/>
+        <rect x="44" y="17" width="14" height="5" rx="1.5" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.3"/>
+        <rect x="17" y="54" width="10" height="8" rx="1.5" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.4"/>
+      </svg>`,
+      clamp: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <path d="M26 20 H52 V28 H34 V52 H52 V60 H26 Z" fill="#1C1C1E"/>
+        <line x1="50" y1="28" x2="50" y2="52" stroke="#9E7B4F" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>`,
+      wire: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <circle cx="40" cy="40" r="22" fill="none" stroke="#1C1C1E" stroke-width="4.5"/>
+        <circle cx="40" cy="40" r="14" fill="none" stroke="#9E7B4F" stroke-width="3.5"/>
+        <path d="M56 54 L66 64" stroke="#1C1C1E" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+      paint: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <rect x="21" y="23" width="38" height="43" rx="3.5" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.6"/>
+        <rect x="19" y="18" width="42" height="7" rx="2" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.5"/>
+        <rect x="21" y="36" width="38" height="16" fill="#1C1C1E"/>
+        <circle cx="40" cy="44" r="4" fill="#C2A374"/>
+      </svg>`,
+      bolt: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <polygon points="40,12 56,21 56,37 40,46 24,37 24,21" fill="#9E7B4F" stroke="#1C1C1E" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="40" cy="29" r="7" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.5"/>
+        <rect x="34" y="45" width="12" height="22" rx="2" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.6"/>
+      </svg>`,
+      box: (cls) => `<svg viewBox="0 0 80 80" class="${cls}" aria-hidden="true">
+        <rect x="18" y="22" width="44" height="38" rx="3" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="1.7"/>
+        <line x1="18" y1="34" x2="62" y2="34" stroke="#9E7B4F" stroke-width="2.2"/>
+        <rect x="34" y="41" width="12" height="7" rx="1" fill="#1C1C1E"/>
+      </svg>`
+    };
+
+    function pickIconForProduct(product) {
+      if (product && product.icon && ICON_PRESETS[product.icon]) return product.icon;
+      const text = `${product?.name || ''} ${product?.category || ''}`.toLowerCase();
+      if (text.includes('screw') || text.includes('fastener')) return 'screw';
+      if (text.includes('bolt')) return 'bolt';
+      if (text.includes('valve')) return 'valve';
+      if (text.includes('switch') || text.includes('socket')) return 'switch';
+      if (text.includes('brush')) return 'brush';
+      if (text.includes('paint') || text.includes('primer')) return 'paint';
+      if (text.includes('lock') || text.includes('padlock')) return 'lock';
+      if (text.includes('drill') || text.includes('bit')) return 'drill';
+      if (text.includes('tape')) return 'tape';
+      if (text.includes('pipe')) return 'pipe';
+      if (text.includes('wire')) return 'wire';
+      if (text.includes('hinge')) return 'hinge';
+      if (text.includes('bulb') || text.includes('led')) return 'bulb';
+      if (text.includes('hammer')) return 'hammer';
+      if (text.includes('tap') || text.includes('cock') || text.includes('faucet')) return 'faucet';
+      return 'box';
+    }
+
+    function renderProductArtwork(product, sizeClass = 'w-14 h-14') {
+      if (product && product.imageUrl && /^https?:\/\//i.test(product.imageUrl)) {
+        const iconKey = pickIconForProduct(product);
+        return `<img src="${product.imageUrl}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden w-full h-full items-center justify-center">${ICON_PRESETS[iconKey](sizeClass)}</div>`;
+      }
+      const iconKey = pickIconForProduct(product);
+      return ICON_PRESETS[iconKey](sizeClass);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${SHOP_PHONE_WA}?text=${encodeURIComponent(message)}`;
+    }
+
+    function loadLocalProducts() {
+      try {
+        const raw = localStorage.getItem(LOCAL_PRODUCTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) { /* ignore */ }
+      return [...SEED_PRODUCTS];
+    }
+
+    // Cross-tab live sync from admin.html
+    window.addEventListener('storage', (e) => {
+      if (e.key === LOCAL_PRODUCTS_KEY && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          if (Array.isArray(parsed)) {
+            products = parsed;
+            renderStorefront();
+            updateCartUI();
+          }
+        } catch (err) { /* ignore */ }
+      }
+    });
+
+    async function initStorefront() {
+      // Dynamically wire Customer Care WhatsApp link
+      const footerWa = document.getElementById('footer-whatsapp-link');
+      if (footerWa) {
+        footerWa.href = buildWhatsAppUrl('Hello Lucky Hardware! I have a query about a product / home delivery.');
+      }
+
+      renderCategories();
+      products = loadLocalProducts();
+      renderStorefront();
+
+      if (!firebaseConfig) return;
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        firestoreReady = true;
+        await seedProductsIfEmpty();
+        listenToProducts();
+      } catch (err) {
+        console.warn('Firestore unavailable, using local fallback:', err);
+        firestoreReady = false;
+      }
+    }
+
+    async function seedProductsIfEmpty() {
+      if (!firestoreReady || !db || !currentUser) return;
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+      try {
+        const snap = await getDocs(colRef);
+        if (snap.empty) {
+          for (const item of SEED_PRODUCTS) {
+            const { id, ...rest } = item;
+            await addDoc(colRef, { ...rest, createdAt: Date.now() });
+          }
+        }
+      } catch (e) {
+        console.warn('Seed check skipped:', e);
+      }
+    }
+
+    function listenToProducts() {
+      if (!firestoreReady || !db || !currentUser) return;
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+      onSnapshot(colRef, (snapshot) => {
+        if (!snapshot.empty) {
+          const liveList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          liveList.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          products = liveList;
+          try {
+            localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(products));
+          } catch (e) { /* ignore */ }
+          renderStorefront();
+          updateCartUI();
+        }
+      }, (err) => {
+        console.error('Products snapshot error:', err);
+      });
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" onclick="window.selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-[11.5px] whitespace-nowrap border transition ${
+          active
+            ? 'bg-obsidian text-white border-obsidian font-semibold'
+            : 'bg-white text-neutral-600 border-hairline hover:border-brass hover:text-obsidian font-medium'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    window.selectCategory = function(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderStorefront();
+    };
+
+    window.handleSearchInput = function() {
+      const val = (document.getElementById('search-input').value || '').trim();
+      const clearBtn = document.getElementById('search-clear-btn');
+      clearBtn.classList.toggle('hidden', val.length === 0);
+
+      renderStorefront();
+
+      // Smoothly bring matching results straight to the top when search starts
+      if (val.length > 0 && !lastSearchActive) {
+        lastSearchActive = true;
+        const anchor = document.getElementById('catalog-top-anchor');
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (val.length === 0) {
+        lastSearchActive = false;
+      }
+    };
+
+    window.clearSearch = function() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      document.getElementById('search-clear-btn').classList.add('hidden');
+      lastSearchActive = false;
+      renderStorefront();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.resetFilters = function() {
+      activeCategory = 'All';
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-clear-btn').classList.add('hidden');
+      lastSearchActive = false;
+      renderCategories();
+      renderStorefront();
+    };
+
+    function isProductInStock(p) {
+      if (p.inStock === false) return false;
+      if (typeof p.stock === 'number') return p.stock > 0;
+      return true;
+    }
+
+    function matchesSelectedCategory(pCategory) {
+      const raw = (pCategory || 'Hinges & Locks').toLowerCase();
+      if (activeCategory === 'All') return true;
+      if (activeCategory === 'Fasteners & Screws') return raw.includes('fastener') || raw.includes('screw');
+      if (activeCategory === 'Plumbing') return raw.includes('plumb') || raw.includes('pipe') || raw.includes('valve');
+      if (activeCategory === 'Electrical') return raw.includes('electr') || raw.includes('switch') || raw.includes('wire');
+      if (activeCategory === 'Paints & Tools') return raw.includes('paint') || raw.includes('tool') || raw.includes('brush') || raw.includes('drill');
+      if (activeCategory === 'Hinges & Locks') return raw.includes('hinge') || raw.includes('lock') || raw.includes('hardware');
+      return pCategory === activeCategory;
+    }
+
+    window.renderStorefront = function() {
+      const rawQuery = (document.getElementById('search-input').value || '').trim();
+      const q = rawQuery.toLowerCase();
+      const isSearching = q.length > 0;
+
+      // Instant Front-and-Center Search: hide Hero & Featured Essentials while searching
+      const heroSection = document.getElementById('hero-section');
+      const featuredSection = document.getElementById('featured-section');
+      const searchBarInfo = document.getElementById('search-results-bar');
+      const searchBarText = document.getElementById('search-results-text');
+
+      if (isSearching) {
+        heroSection.classList.add('hidden');
+        featuredSection.classList.add('hidden');
+      } else {
+        heroSection.classList.remove('hidden');
+      }
+
+      // Search across name, category, unit/size, and description
+      const filtered = products.filter(p => {
+        const matchCat = matchesSelectedCategory(p.category);
+        const matchSearch =
+          !q ||
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.category || '').toLowerCase().includes(q) ||
+          (p.unit || '').toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (isSearching) {
+        searchBarInfo.classList.remove('hidden');
+        searchBarText.textContent = `Showing ${filtered.length} result${filtered.length === 1 ? '' : 's'} for "${rawQuery}"`;
+      } else {
+        searchBarInfo.classList.add('hidden');
+      }
+
+      // Featured Essentials Horizontal Quick-Add Rail (only when not searching)
+      if (!isSearching) {
+        const featuredRail = document.getElementById('featured-rail');
+        const inStockProducts = products.filter(isProductInStock);
+        const featuredPool = inStockProducts.filter(p => p.featured === true);
+        const railItems = (featuredPool.length > 0 ? featuredPool : inStockProducts).slice(0, 6);
+
+        if (railItems.length > 0) {
+          featuredSection.classList.remove('hidden');
+          featuredRail.innerHTML = railItems.map(p => {
+            const qty = cart[p.id] || 0;
+            const shortCat = (p.category || 'Hardware').split(' ')[0];
+            return `
+            <div class="studio-card shrink-0 w-[148px] flex flex-col overflow-hidden">
+              <div class="relative h-16 card-media-box flex items-center justify-center overflow-hidden">
+                ${renderProductArtwork(p, 'w-11 h-11')}
+                <span class="absolute top-1.5 left-1.5 text-[8.5px] font-semibold uppercase tracking-wide text-neutral-600 bg-white/95 px-1.5 py-0.5 rounded border border-cardborder/80">${shortCat}</span>
+              </div>
+              <div class="p-2.5 flex flex-col flex-1">
+                <p class="text-[11.5px] font-semibold text-obsidian truncate">${p.name}</p>
+                <p class="text-[9.5px] text-neutral-500 truncate mt-0.5">${p.unit || '1 pc'}</p>
+                <div class="mt-auto pt-2 mt-1.5 card-price-rule flex items-center justify-between gap-1">
+                  <span class="text-xs font-bold text-obsidian tabular-nums">₹${p.price}</span>
+                  <button type="button" onclick="window.updateCart('${p.id}', 1)" aria-label="Quick add ${p.name}" class="w-6 h-6 rounded-md border ${qty > 0 ? 'bg-obsidian border-obsidian text-white' : 'bg-[#F2F0EB] border-cardborder hover:border-brass hover:bg-obsidian hover:text-white text-obsidian'} flex items-center justify-center text-xs font-semibold transition">
+                    ${qty > 0 ? qty : '+'}
+                  </button>
+                </div>
+              </div>
+            </div>`;
+          }).join('');
+        } else {
+          featuredSection.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('product-count').textContent = `${filtered.length} items`;
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-store');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      // Strict 5-Column Uniform Mobile & Desktop Grid (5x5)
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        const available = isProductInStock(p);
+        const shortCat = (p.category || 'Hardware').split(' ')[0];
+
+        return `
+        <div class="studio-card overflow-hidden ${!available ? 'opacity-65' : ''}">
+          <!-- Square Uniform Media Box with Inner Divider Line -->
+          <div class="relative w-full card-media-box p-1 sm:p-2 flex items-center justify-center overflow-hidden">
+            ${renderProductArtwork(p, 'w-8 h-8 sm:w-12 sm:h-12')}
+            <span class="hidden sm:inline-block absolute top-1.5 left-1.5 text-[7.5px] font-semibold uppercase tracking-wide text-neutral-600 bg-white/95 px-1 py-0.5 rounded border border-cardborder/90 max-w-[72%] truncate leading-none">${shortCat}</span>
+            ${available
+              ? `<span title="In Stock" class="absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 inline-flex items-center gap-0.5 text-[7px] font-medium text-sage bg-white/95 p-0.5 sm:px-1 sm:py-0.5 rounded-full border border-cardborder/80 leading-none"><span class="w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span><span class="hidden md:inline">In</span></span>`
+              : `<span title="Out of Stock" class="absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 inline-flex items-center gap-0.5 bg-obsidian text-white text-[7px] font-medium p-0.5 sm:px-1 sm:py-0.5 rounded-full leading-none"><span class="w-1.5 h-1.5 rounded-full bg-neutral-400 shrink-0"></span></span>`
+            }
+          </div>
+
+          <!-- Uniform Product Details -->
+          <div class="p-1 sm:p-2 flex flex-col flex-1 min-w-0">
+            <h3 class="card-title-clamp text-[8.5px] sm:text-[10.5px] font-semibold text-obsidian">${p.name}</h3>
+            <span class="card-unit-line block w-full text-[7.5px] sm:text-[9px] font-medium text-neutral-600 bg-[#F2F0EB] border border-innerline rounded px-1 py-0.5 mt-0.5">${p.unit || '1 pc'}</span>
+
+            <!-- Dashed Price Rule + Tabular Price + Compact Add / Stepper pinned to bottom -->
+            <div class="mt-auto pt-1 mt-1 sm:pt-1.5 sm:mt-1.5 card-price-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <span class="text-[9.5px] sm:text-[11.5px] font-bold text-obsidian tabular-nums shrink-0 leading-none">₹${p.price}</span>
+              ${!available
+                ? `<span class="text-[8px] sm:text-[9px] text-neutral-400 font-medium truncate leading-none">Out</span>`
+                : qty === 0
+                  ? `<button type="button" onclick="window.updateCart('${p.id}', 1)" class="w-full sm:w-auto px-1.5 sm:px-2 py-0.5 sm:py-1 bg-obsidian hover:bg-brass border border-obsidian hover:border-brass text-white text-[8px] sm:text-[9.5px] font-semibold rounded active:scale-95 transition leading-none text-center">Add</button>`
+                  : `<div class="flex items-center justify-between sm:justify-center w-full sm:w-auto rounded overflow-hidden bg-obsidian border border-obsidian text-white leading-none">
+                      <button type="button" onclick="window.updateCart('${p.id}', -1)" aria-label="Decrease quantity" class="px-1 sm:px-1.5 py-0.5 text-[8.5px] sm:text-[10px] font-semibold hover:bg-obsidian-soft transition">−</button>
+                      <span class="px-0.5 text-[8px] sm:text-[9.5px] font-bold tabular-nums">${qty}</span>
+                      <button type="button" onclick="window.updateCart('${p.id}', 1)" aria-label="Increase quantity" class="px-1 sm:px-1.5 py-0.5 text-[8.5px] sm:text-[10px] font-semibold hover:bg-obsidian-soft transition">+</button>
+                     </div>`
+              }
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    };
+
+    window.updateCart = function(productId, delta) {
+      const prod = products.find(x => x.id === productId);
+      if (delta > 0 && prod && !isProductInStock(prod)) {
+        showToast('This item is currently out of stock');
+        return;
+      }
+      const next = (cart[productId] || 0) + delta;
+      if (next <= 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = next;
+      }
+      renderStorefront();
+      updateCartUI();
+    };
+
+    function getCartTotals() {
+      let count = 0;
+      let subtotal = 0;
+      const items = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const p = products.find(x => x.id === id);
+        if (!p) continue;
+        count += qty;
+        const unitPrice = Number(p.price) || 0;
+        const lineTotal = unitPrice * qty;
+        subtotal += lineTotal;
+        items.push({
+          id: p.id,
+          name: p.name,
+          unit: p.unit || '1 pc',
+          category: p.category || 'Hardware',
+          price: unitPrice,
+          qty,
+          lineTotal
+        });
+      }
+      return { count, subtotal, items };
+    }
+
+    function updateCartUI() {
+      const { count, subtotal } = getCartTotals();
+      const badge = document.getElementById('cart-badge');
+      const bar = document.getElementById('sticky-cart-bar');
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+        document.getElementById('bar-item-count').textContent = count;
+        document.getElementById('bar-total').textContent = subtotal;
+        bar.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        bar.classList.add('hidden');
+      }
+    }
+
+    window.openCart = function() {
+      const { items, subtotal } = getCartTotals();
+      const list = document.getElementById('cart-items-list');
+      const form = document.getElementById('checkout-form');
+      const footer = document.getElementById('cart-footer');
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="py-12 text-center text-xs text-neutral-500">Your delivery bag is empty.<br/>Tap <strong class="text-obsidian font-medium">Add</strong> on any hardware item to start.</div>`;
+        form.classList.add('hidden');
+        footer.classList.add('hidden');
+      } else {
+        form.classList.remove('hidden');
+        footer.classList.remove('hidden');
+        list.innerHTML = items.map(item => `
+          <div class="py-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-obsidian truncate">${item.name}</p>
+              <p class="text-[10.5px] text-neutral-500 tabular-nums mt-0.5">₹${item.price} · ${item.unit}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="flex items-center border border-hairline rounded-full overflow-hidden bg-alabaster">
+                <button type="button" onclick="window.updateCart('${item.id}', -1); window.openCart();" class="px-2.5 py-0.5 text-xs text-obsidian">−</button>
+                <span class="px-1.5 text-xs font-semibold tabular-nums">${item.qty}</span>
+                <button type="button" onclick="window.updateCart('${item.id}', 1); window.openCart();" class="px-2.5 py-0.5 text-xs text-obsidian">+</button>
+              </div>
+              <span class="text-xs font-bold text-obsidian w-12 text-right tabular-nums">₹${item.lineTotal}</span>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('cart-subtotal').textContent = subtotal;
+        document.getElementById('cart-grand-total').textContent = subtotal;
+      }
+      document.getElementById('cart-modal').classList.remove('hidden');
+    };
+
+    window.closeCart = function() {
+      document.getElementById('cart-modal').classList.add('hidden');
+    };
+
+    window.submitOrder = async function() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const note = document.getElementById('cust-note').value.trim();
+      const { items, subtotal } = getCartTotals();
+
+      if (!items.length) return;
+      if (!name) { showToast('Please enter your name'); return; }
+      if (!/^\d{10}$/.test(phone)) { showToast('Enter a valid 10-digit mobile number'); return; }
+      if (!address) { showToast('Please enter your delivery address'); return; }
+
+      const orderCode = 'LH-' + Math.floor(1000 + Math.random() * 9000);
+      const orderPayload = {
+        id: 'ord-' + Date.now(),
+        orderCode,
+        customerName: name,
+        customerPhone: phone,
+        deliveryAddress: address,
+        note,
+        items,
+        subtotal,
+        total: subtotal,
+        fulfillment: 'Home Delivery',
+        status: 'Accepted',
+        createdAt: Date.now()
+      };
+
+      const btn = document.getElementById('place-order-btn');
+      btn.disabled = true;
+      btn.textContent = 'Accepting Order...';
+
+      try {
+        // Save to shared localStorage fallback so admin.html sees it immediately on same device
+        try {
+          const existing = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || '[]');
+          const updated = [orderPayload, ...(Array.isArray(existing) ? existing : [])];
+          localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(updated));
+        } catch (e) { /* ignore */ }
+
+        if (firestoreReady && db && currentUser) {
+          const { id, ...rest } = orderPayload;
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), {
+            ...rest,
+            timestamp: serverTimestamp()
+          });
+        }
+
+        const itemLines = items.map(i => `• ${i.name} ×${i.qty} = ₹${i.lineTotal}`).join('\n');
+        const waText = `Hello Lucky Hardware! Order *${orderCode}* (Status: Accepted · Home Delivery)\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n${note ? 'Note: ' + note + '\n' : ''}\n${itemLines}\nTotal: ₹${subtotal}`;
+
+        document.getElementById('success-order-id').textContent = `#${orderCode}`;
+        document.getElementById('success-order-address').textContent = address;
+        document.getElementById('success-order-total').textContent = subtotal;
+        document.getElementById('success-items-summary').innerHTML = items.map(i =>
+          `<div class="flex justify-between"><span>${i.name} <span class="text-neutral-400">×${i.qty}</span></span><span class="font-semibold tabular-nums">₹${i.lineTotal}</span></div>`
+        ).join('');
+        document.getElementById('success-whatsapp-link').href = buildWhatsAppUrl(waText);
+
+        cart = {};
+        document.getElementById('cust-note').value = '';
+        updateCartUI();
+        renderStorefront();
+        closeCart();
+        document.getElementById('order-success-modal').classList.remove('hidden');
+      } catch (e) {
+        console.error('Order submission error:', e);
+        showToast('Could not submit order. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Place Home Delivery Order';
+      }
+    };
+
+    window.closeSuccessModal = function() {
+      document.getElementById('order-success-modal').classList.add('hidden');
+    };
+
+    initStorefront();
+  </script>
+</body>
+</html>
